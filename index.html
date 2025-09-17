@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulces Migajas - Panadería y Repostería</title>
+    <link rel="icon" href="favicon.png" type="image/x-icon">
+    <style>
+        /* PALETA DE COLORES PASTEL */
+        :root {
+            --color-crema: #fdf5e6;
+            --color-rosa-claro: #ffe4e1;
+            --color-azul-claro: #add8e6;
+            --color-verde-menta: #98fb98;
+            --color-amarillo-pastel: #fdfd96;
+            --color-gris-oscuro: #333;
+            --color-gris-claro: #777;
+            --fuente-principal: 'Arial', sans-serif;
+        }
+
+        /* ESTILOS GENERALES */
+        body {
+            font-family: var(--fuente-principal);
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-crema);
+            color: var(--color-gris-oscuro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-gris-oscuro);
+            text-align: center;
+        }
+
+        section {
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER Y NAVEGACIÓN */
+        header {
+            background-color: var(--color-rosa-claro);
+            color: var(--color-gris-oscuro);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--color-gris-oscuro);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-verde-menta);
+        }
+
+        /* SECCIÓN HERO */
+        .hero {
+            background-image: url('https://via.placeholder.com/1920x800.png?text=Fondo+de+Panaderia');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .cta-button {
+            background-color: var(--color-verde-menta);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-azul-claro);
+        }
+
+        /* SECCIÓN EMPRESA */
+        .empresa-section {
+            background-color: var(--color-amarillo-pastel);
+        }
+
+        .empresa-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .empresa-imagen, .empresa-historia {
+            flex: 1;
+        }
+
+        .empresa-imagen img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* SECCIÓN PRODUCTOS */
+        .productos-section {
+            background-color: var(--color-crema);
+        }
+
+        .productos-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .producto-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .producto-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25d366; /* Color de WhatsApp */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128c7e;
+        }
+
+        /* SECCIÓN GALERÍA DE IMÁGENES */
+        .galeria-section {
+            background-color: var(--color-rosa-claro);
+        }
+
+        .galeria-imagenes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .galeria-imagenes img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .galeria-imagenes img:hover {
+            transform: scale(1.05);
+        }
+
+        /* SECCIÓN FORMULARIO DE CONTACTO */
+        .contacto-section {
+            background-color: var(--color-azul-claro);
+        }
+
+        .contacto-form {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: var(--fuente-principal);
+            font-size: 1rem;
+            box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--color-verde-menta);
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--color-gris-oscuro);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--color-gris-oscuro);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                margin-top: 10px;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+            .empresa-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="#inicio"> 
+                <img src="Img/Logo.png" alt="Logo de Dulces Miagafas" class="logo-img">
+            </a>
+    </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#empresa">Empresa</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-content">
+                <h2>¡Cada mordisco, un pedazo de felicidad!</h2>
+                <button class="cta-button">¡Haz tu pedido ahora!</button>
+            </div>
+        </section>
+
+        <section id="empresa" class="empresa-section">
+            <div class="empresa-container">
+                <div class="empresa-imagen">
+                    <img src="https://via.placeholder.com/600x400.png?text=Nuestra+Panadería" alt="Imagen de la panadería Migajas Dulces">
+                </div>
+                <div class="empresa-historia">
+                    <h2>Nuestra Historia</h2>
+                    <p>En "Dulces Migajas", cada receta es un viaje al pasado, inspirada en las tradiciones de nuestra abuela. Comenzamos en una pequeña cocina, amasando sueños y horneando alegrías. Hoy, somos una familia dedicada a crear productos artesanales que endulzan la vida de quienes nos visitan. Creemos que la **felicidad** puede hornearse, y cada uno de nuestros panes, pasteles y galletas es una prueba de ello.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="productos" class="productos-section">
+            <h2>Nuestros Productos Deliciosos</h2>
+            <div class="productos-galeria">
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Pastel+de+Chocolate" alt="Pastel de Chocolate">
+                    <h3>Pastel de Chocolate</h3>
+                    <p>Un clásico irresistible, con capas de bizcocho esponjoso y una suave crema de chocolate. ¡Perfecto para cualquier ocasión!</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20el%20Pastel%20de%20Chocolate" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Galletas+de+Vainilla" alt="Galletas de Vainilla">
+                    <h3>Galletas de Vainilla</h3>
+                    <p>Crujientes por fuera, suaves por dentro. Unas galletas con el auténtico sabor a vainilla que te recordarán tu infancia.</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20las%20Galletas%20de%20Vainilla" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Pan+Artesanal" alt="Pan Artesanal">
+                    <h3>Pan Artesanal</h3>
+                    <p>Horneado a diario con ingredientes de la más alta calidad. Ideal para acompañar tus comidas o disfrutar solo.</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20el%20Pan%20Artesanal" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Muffins+de+Arándanos" alt="Muffins de Arándanos">
+                    <h3>Muffins de Arándanos</h3>
+                    <p>Muffins frescos y esponjosos, llenos de arándanos jugosos. ¡La merienda perfecta!</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20los%20Muffins%20de%20Arándanos" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Cupcakes+Decorados" alt="Cupcakes Decorados">
+                    <h3>Cupcakes Decorados</h3>
+                    <p>Pequeños pasteles que son una obra de arte. Ideales para celebraciones y eventos especiales.</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20los%20Cupcakes%20Decorados" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+                <div class="producto-card">
+                    <img src="https://via.placeholder.com/300x200.png?text=Tarta+de+Manzana" alt="Tarta de Manzana">
+                    <h3>Tarta de Manzana</h3>
+                    <p>Una deliciosa tarta clásica con un toque casero. La combinación perfecta de dulzor y canela.</p>
+                    <a href="https://wa.me/tunumerodetelefono?text=Hola%20quiero%20comprar%20la%20Tarta%20de%20Manzana" target="_blank" class="whatsapp-btn">Comprar por WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="galeria-section">
+            <h2>Momentos Dulces</h2>
+            <div class="galeria-imagenes">
+                <img src="https://via.placeholder.com/400x300.png?text=Imagen+1" alt="Fotografía de la panadería 1">
+                <img src="https://via.placeholder.com/400x300.png?text=Imagen+2" alt="Fotografía de la panadería 2">
+                <img src="https://via.placeholder.com/400x300.png?text=Imagen+3" alt="Fotografía de la panadería 3">
+            </div>
+        </section>
+
+        <section id="contacto" class="contacto-section">
+            <h2>Contáctanos</h2>
+            <p>¿Tienes alguna pregunta, sugerencia o quieres hacer un pedido especial? ¡Escríbenos!</p>
+            <form action="#" method="post" class="contacto-form">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono">
+                </div>
+                <div class="form-group">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Dulces Migajas. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
